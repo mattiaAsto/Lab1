@@ -1,0 +1,101 @@
+% This is the main file, it imports all the .sty settings, variables, packages, commands, ecc...
+% To add new sections use input{}
+
+
+\documentclass{article}
+
+\usepackage{content/00_custom}
+\usepackage{content/setup}
+\usepackage{hyperref}
+
+\definecolor{urlcolor}{RGB}{49, 138, 161}
+\definecolor{linkcolor}{RGB}{49, 138, 161}
+\definecolor{citecolor}{RGB}{49, 138, 161}
+
+
+\hypersetup{
+  colorlinks = true, %Colours links instead of ugly boxes
+  urlcolor   = urlcolor, %Colour for external hyperlinks
+  linkcolor  = linkcolor, %Colour of internal links
+  citecolor  = citecolor %Colour of citations
+}  
+
+
+% \usepackage[backend=biber]{biblatex}
+\addbibresource{content/myBib.bib}
+
+% \usepackage[acronym, toc]{glossaries}
+\makeglossaries
+
+\input{content/acronyms.tex}
+\input{content/glossary.tex}
+
+
+\begin{document}
+
+\input{content/title.tex}
+\newpage
+
+\pagestyle{fancy}
+\pagenumbering{Roman}
+\fancyhead[L]{\vDescription \space - \vAbstractName}
+\fancyhead[R]{
+    \raisebox{-0.4cm}[0pt][0pt]{
+        \includegraphics[height=1.2cm]{pictures/HEI-LOGO.png}
+  }
+}
+\fancyfoot[C]{\thepage}
+
+\input{content/abstract.tex}
+\newpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\fancyhead[L]{\vDescription \space - \vSummaryName}
+\fancyfoot[R]{\vPage}
+\fancyfoot[L]{\vAuthor}
+\fancyfoot[C]{\vYear}
+
+\tableofcontents
+\thispagestyle{fancy}
+\clearpage
+
+\fancyhead[L]{\sectiontitle}
+
+
+
+
+\renewcommand{\sectiontitle}{Bibliography}
+\phantomsection
+\addcontentsline{toc}{section}{\vBibName}
+\printbibliography[title=\vBibName]
+\printglossary[title=\vGlossaryName]
+\printglossary[type=\acronymtype, title=\vAcrName]
+
+
+\renewcommand{\sectiontitle}{\vTablesAndAttachments}
+\label{sec:tablesAttachments}
+\phantomsection
+\thispagestyle{fancy}
+\listoffigures
+\addcontentsline{toc}{section}{\vListOfFiguresName}
+
+\phantomsection
+\thispagestyle{fancy}
+\listoftables
+\addcontentsline{toc}{section}{\vListOfTablesName}
+
+\phantomsection
+\thispagestyle{fancy}
+\listofattachments
+\addcontentsline{toc}{section}{\vListOfAttachmentsName}
+\clearpage
+
+\input{content/validation.tex}
+\newpage
+
+
+
+
+\end{document}
